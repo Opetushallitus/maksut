@@ -68,6 +68,7 @@ export default function MaksuTermsAgreementForm({
                   onAgreeTerms={onAgreeTerms}
                   origin={lasku.origin}
                   isDecision={isDecision}
+                  orderIdPrefix={lasku.metadata?.order_id_prefix}
                 />
               ),
             })}

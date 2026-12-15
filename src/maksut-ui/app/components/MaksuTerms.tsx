@@ -16,18 +16,20 @@ import {
 import { useTranslations } from 'use-intl';
 import CloseIcon from '@mui/icons-material/Close';
 import Grid from '@mui/material/Grid2';
-import { Origin } from '../lib/types';
+import { Origin, YkiarPrefix } from '../lib/types';
 
 export default function MaksuTerms({
   linkChildren,
   onAgreeTerms,
   origin,
   isDecision,
+  orderIdPrefix,
 }: {
   linkChildren: ReactNode;
   onAgreeTerms: () => void;
   origin: Origin;
   isDecision?: boolean;
+  orderIdPrefix?: string;
 }) {
   const [open, setOpen] = React.useState(false);
 
@@ -45,7 +47,10 @@ export default function MaksuTerms({
       t = useTranslations('KkHakemusmaksuTerms');
       break;
     case 'astu':
-      t = useTranslations('AstuMaksuTerms');
+      t =
+        orderIdPrefix === YkiarPrefix
+          ? useTranslations('AstuYkiarMaksuTerms')
+          : useTranslations('AstuMaksuTerms');
       break;
     case 'tutu':
       t = useTranslations('TutuMaksuTerms');

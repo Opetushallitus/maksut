@@ -107,6 +107,18 @@
    :AstuMaksuTerms.nappi               {:fi "Hyväksyn ehdot"
                                         :en "I accept the terms and conditions"
                                         :sv "Jag godkänner villkoren"}
+   :AstuYkiarMaksuTerms.title          {:fi "Maksu- ja toimitusehdot"
+                                        :en "Payment and Delivery Terms"
+                                        :sv "Betalnings- och leveransvillkor"}
+   :AstuYkiarMaksuTerms.body           {:fi (slurp (io/resource "provider-terms/astu-ykiar-terms-fi.html"))
+                                        :en (slurp (io/resource "provider-terms/astu-ykiar-terms-en.html"))
+                                        :sv (slurp (io/resource "provider-terms/astu-ykiar-terms-sv.html"))}
+   :AstuYkiarMaksuTerms.sulje          {:fi "Sulje"
+                                        :en "Close"
+                                        :sv "Stäng"}
+   :AstuYkiarMaksuTerms.nappi          {:fi "Hyväksyn ehdot"
+                                        :en "I accept the terms and conditions"
+                                        :sv "Jag godkänner villkoren"}
    :KkHakemusmaksuPanel.title          {:fi "Hakemusmaksu"
                                         :en "Application fee"
                                         :sv "Ansökningsavgift"}

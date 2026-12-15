@@ -96,6 +96,7 @@
     "kkhakemusmaksu" "applicationfee@oph.fi"
     "OTR" "oikeustulkkirekisteri@oph.fi"
     "AKR" "auktoris.lautakunta@oph.fi"
+    "YKIAR" "kielitutkinnot@oph.fi"
     "recognition@oph.fi"))
 
 (defrecord MaksutService [audit-logger config db]

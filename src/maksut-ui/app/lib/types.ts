@@ -18,11 +18,13 @@ export interface LocalizedString {
 
 export interface Metadata {
   form_name?: LocalizedString;
-  order_id_prefix?: string
-  haku_name?: LocalizedString
-  alkamisvuosi?: number
-  alkamiskausi?: string
+  order_id_prefix?: string;
+  haku_name?: LocalizedString;
+  alkamisvuosi?: number;
+  alkamiskausi?: string;
 }
+
+export const YkiarPrefix = 'YKIAR';
 
 export interface Lasku {
   order_id: string;

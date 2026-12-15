@@ -34,7 +34,8 @@
     "HOPT"
     "TSHA"
     "OTR"
-    "AKR"))
+    "AKR"
+    "YKIAR"))
 
 (s/defschema Metadata
   {(s/optional-key :form_name)       LocalizedString
