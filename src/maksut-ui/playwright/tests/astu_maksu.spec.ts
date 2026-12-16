@@ -37,10 +37,12 @@ interface Invoice {
 
 const createInvoice: (
   apiContext: APIRequestContext,
-) => Promise<Invoice> = async () => {
+  orderIdPrefix?: string,
+) => Promise<Invoice> = async (apiContext, orderIdPrefix) => {
   const dueDate = new Date(new Date().getTime() + 7 * 24 * 60 * 60 * 1000);
   const dueDateIso = dueDate.toISOString().split('T')[0];
-  const invoiceKey = 'AKR' + uuid();
+  const idPrefix = orderIdPrefix ?? 'AKR';
+  const invoiceKey = idPrefix + uuid();
   const payerEmail = `${uuid()}@maksut-local.test`;
   const newInvoice = await apiContext.post(`${BACKEND_URL}/maksut/api/lasku`, {
     data: {
@@ -58,7 +60,7 @@ const createInvoice: (
           sv: 'ASTU SV',
           en: 'ASTU EN',
         },
-        'order-id-prefix': 'AKR',
+        'order-id-prefix': idPrefix,
         alkamiskausi: '1',
         alkamisvuosi: dueDate.getFullYear(),
       },
@@ -223,6 +225,25 @@ test('Accessibility', async () => {
   await expectPageAccessibilityOk(userPage);
 
   await openFullTerms();
+
+  // saavutettavuuden pitäisi olla täälläkin ok
+  await expectPageAccessibilityOk(userPage);
+});
+
+test('YKIAR', async () => {
+  // luodaan ataruna uusi lasku
+  const invoice = await createInvoice(apiContext, 'YKIAR');
+  // mennään käyttäjänä maksusivulle
+  await goTo(userPage, `/maksut/fi?secret=${invoice.secret}`);
+
+  // saavutettavuuden pitäisi olla ok
+  await expectPageAccessibilityOk(userPage);
+
+  await userPage.getByRole('button', { name: 'päätösmaksun ehdot' }).click();
+  await userPage
+    .getByText('henkilö merkitään yleisten kielitutkintojen rekisteriin')
+    .waitFor();
+  await userPage.waitForTimeout(500);
 
   // saavutettavuuden pitäisi olla täälläkin ok
   await expectPageAccessibilityOk(userPage);
