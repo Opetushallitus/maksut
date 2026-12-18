@@ -240,10 +240,10 @@
 
 (defn- handle-payment-receipt
   [email-service email locale first-name last-name reference timestamp-millis
-   total-amount items storage-engine oppija-baseurl origin form-name haku-name]
+   total-amount items storage-engine oppija-baseurl origin form-name haku-name order-id-prefix]
   (let [^Viesti msg (email-message-handling/create-payment-receipt
               email locale first-name last-name reference timestamp-millis
-              total-amount items oppija-baseurl origin form-name haku-name)
+              total-amount items oppija-baseurl origin form-name haku-name order-id-prefix)
         body (-> msg .getSisalto .get)]
     (future
       (try
@@ -259,7 +259,8 @@
 ;TODO add robustness here, maybe background-job with retry?
 (defn- handle-confirmation-email
   [email-service locale checkout-amount-in-euro-cents timestamp storage-engine oppija-baseurl
-   {:keys [order-id email origin reference first-name last-name vat form-name amount-without-vat haku-name alkamiskausi alkamisvuosi]}]
+   {:keys [order-id order-id-prefix email origin reference first-name last-name vat form-name
+           amount-without-vat haku-name alkamiskausi alkamisvuosi]}]
   (case origin
     "tutu" (do
              (handle-tutu-email-confirmation email-service email locale order-id
@@ -273,7 +274,7 @@
                                        :unit-price (/ checkout-amount-in-euro-cents 100)
                                        :vat vat-zero
                                        :vat-amount 0}]
-                                     storage-engine oppija-baseurl origin nil nil))
+                                     storage-engine oppija-baseurl origin nil nil nil))
     "astu" (let [form-name-translated ((keyword locale) form-name)
                  checkout-amount (/ checkout-amount-in-euro-cents 100)
                  vat-amount (- checkout-amount amount-without-vat)]
@@ -288,7 +289,7 @@
                                        :unit-price amount-without-vat
                                        :vat (or vat vat-zero)
                                        :vat-amount vat-amount}]
-                                     storage-engine oppija-baseurl origin form-name-translated nil))
+                                     storage-engine oppija-baseurl origin form-name-translated nil order-id-prefix))
     "kkhakemusmaksu" (let [lang (keyword locale)
                            haku-name-translated (or (get haku-name lang)
                                                     (get haku-name :fi)
@@ -303,7 +304,7 @@
                                                  :unit-price (/ checkout-amount-in-euro-cents 100)
                                                  :vat vat-zero
                                                  :vat-amount 0}]
-                                               storage-engine oppija-baseurl origin nil haku-name-translated))
+                                               storage-engine oppija-baseurl origin nil haku-name-translated nil))
     nil))
 
 (defn- process-success-callback [this db email-service pt-params locale storage-engine _]

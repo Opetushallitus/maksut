@@ -141,6 +141,7 @@
                         :haku-name (get-in lasku [:metadata :haku-name])
                         :alkamiskausi (get-in lasku [:metadata :alkamiskausi])
                         :alkamisvuosi (get-in lasku [:metadata :alkamisvuosi])
+                        :order-id-prefix (get-in lasku [:metadata :order-id-prefix])
                         :vat (:vat lasku)
                         :amount-without-vat (:amount lasku)}]
        (if (some? old-payment)

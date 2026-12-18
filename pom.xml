@@ -11,7 +11,7 @@
     <url>https://github.com/Opetushallitus/maksut</url>
     <connection>scm:git:git://github.com/Opetushallitus/maksut.git</connection>
     <developerConnection>scm:git:ssh://git@github.com/Opetushallitus/maksut.git</developerConnection>
-    <tag>70546c16c9a047b58bc4fea6cab527ba43a7c495</tag>
+    <tag>925a09af31a3faf47e48b0b25378cd7c11cfa6be</tag>
   </scm>
   <build>
     <sourceDirectory>src/clj</sourceDirectory>

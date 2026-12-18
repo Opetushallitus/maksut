@@ -121,12 +121,14 @@
 
 (defn create-payment-receipt ^Viesti
   [recipient locale first-name last-name payment-reference timestamp-millis
-   total-amount items oppija-baseurl origin form-name haku-name]
+   total-amount items oppija-baseurl origin form-name haku-name order-id-prefix]
   (create-email recipient
                 locale
                 (case origin
                   "tutu" :kuitti
-                  "astu" :astukuitti
+                  "astu" (if (= order-id-prefix "YKIAR")
+                           :astuykiarkuitti
+                           :astukuitti)
                   "kkhakemusmaksu" :kkmaksukuitti)
                 "templates/payment_receipt.html"
                 origin
